@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products - Sale Books Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.2px">SALE BOOKS</div>
+            <div style="font-size:16px">Products</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#featured" class="navlink">Home</a>
+          <a href="product.html" class="navlink">Products</a>
+          <a href="index.html#dashboard" class="navlink">Add Product</a>
+        </nav>
+
+        <div class="nav-right">
+          <a id="loginLink" class="btn" href="login.html">Login</a>
+          <button id="logoutBtn" class="btn" type="button" style="display:none">Logout</button>
+          <button class="btn" type="button" aria-label="Cart">
+            <span style="font-weight:950">Cart</span>
+            <span id="cartCount" class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 0 40px;">
+    <div class="hero-card" style="margin:0 0 18px;">
+      <h1 style="margin-bottom:0">Browse books on sale</h1>
+      <p style="margin-top:10px">Search by title, author, or category. Add-to-cart is a front-end demo.</p>
+
+      <div class="hero-actions" style="margin-top:14px">
+        <div class="search" role="search">
+          <span aria-hidden="true" style="color:var(--muted);font-weight:900">⌕</span>
+          <input id="searchInput" type="text" placeholder="Search books (e.g., JavaScript, Design, Data)" />
+        </div>
+        <div class="badge">Instant filtering</div>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Categories</h2>
+          <p class="section-desc">Tap a chip to filter the products grid.</p>
+        </div>
+      </div>
+      <div class="categories" id="categories" style="margin-bottom:10px"></div>
+
+      <div class="grid" id="booksGrid" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>© <span id="year"></span> Sale Books Shop. Demo storefront UI.</div>
+        <div style="font-weight:800">Built with clean design + vanilla JS</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/session.js"></script>
+</body>
+</html>
+

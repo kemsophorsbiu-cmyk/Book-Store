@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Sale Books Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.2px">SALE BOOKS</div>
+            <div style="font-size:16px">Login</div>
+          </div>
+        </a>
+        <div class="nav-right">
+          <a class="btn" href="index.html">Back to shop</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 0 40px;">
+    <div class="hero-card" style="max-width:720px;margin:0 auto;">
+      <h1 style="margin-bottom:0">Welcome back</h1>
+      <p style="margin-top:10px">Demo login page. Creates a localStorage user and redirects to the shop.</p>
+
+      <div class="grid" style="grid-template-columns: repeat(12, 1fr); margin-top:18px;">
+        <section class="card" style="grid-column: span 6;">
+          <h2 class="section-title" style="font-size:16px;margin-bottom:10px;">Login</h2>
+
+          <form id="loginForm" class="form" autocomplete="off">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <input class="email" name="email" type="email" placeholder="Email" required aria-label="Email" />
+              <input class="email" name="password" type="password" placeholder="Password" required aria-label="Password" />
+              <button class="btn" type="submit">Login</button>
+            </div>
+          </form>
+
+          <div id="loginError" class="sub" style="margin-top:12px;color:#ffb6c4;font-weight:800;display:none"></div>
+        </section>
+
+        <section class="card" style="grid-column: span 6;">
+          <h2 class="section-title" style="font-size:16px;margin-bottom:10px;">Create account</h2>
+
+          <form id="registerForm" class="form" autocomplete="off">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <input class="email" name="email" type="email" placeholder="Email" required aria-label="Email" />
+              <input class="email" name="password" type="password" placeholder="Password" required aria-label="Password" />
+              <input class="email" name="name" type="text" placeholder="Name" required aria-label="Name" />
+              <button class="btn" type="submit">Create</button>
+            </div>
+          </form>
+
+          <div class="sub" style="margin-top:12px;">No backend. Stored locally for this browser only.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
+

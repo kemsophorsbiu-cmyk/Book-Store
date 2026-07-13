@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sale Books Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#home" data-scroll>
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.2px">SALE BOOKS</div>
+            <div style="font-size:16px">Shop</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#featured" data-scroll>Featured</a>
+          <a href="#categories" data-scroll>Categories</a>
+          <a href="#about" data-scroll>About</a>
+        </nav>
+
+        <div class="nav-right">
+          <a id="loginLink" class="btn" href="login.html">Login</a>
+          <button id="logoutBtn" class="btn" type="button" style="display:none">Logout</button>
+          <button class="btn" type="button" aria-label="Cart">
+            <span style="font-weight:950">Cart</span>
+            <span id="cartCount" class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container hero">
+    <section class="hero-grid" aria-label="Home">
+      <div class="hero-card">
+        <h1>Clean deals. Fast picks. Read more, pay less.</h1>
+        <p>Search by title, author, or category—and add books to your cart instantly. Everything here is front-end only (demo store).</p>
+
+        <div class="hero-actions">
+          <div class="search" role="search">
+            <span aria-hidden="true" style="color:var(--muted);font-weight:900">⌕</span>
+            <input id="searchInput" type="text" placeholder="Search books (e.g., JavaScript, Design, Data)" />
+          </div>
+          <span class="badge">Free delivery over $50</span>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="small-card">
+          <h3>Today’s Top Deal</h3>
+          <div class="big">“UI Design Essentials”</div>
+          <div class="sub">Save up to 37% on best-rated front-end reads.</div>
+        </div>
+        <div class="small-card">
+          <h3>Shop Smart</h3>
+          <div class="big">Search + Filter</div>
+          <div class="sub">Pick a category chip, then refine with the search bar.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Featured Deals</h2>
+          <p class="section-desc">Curated sale picks with simple cart demo.</p>
+        </div>
+      </div>
+
+      <div id="booksGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Browse by Category</h2>
+          <p class="section-desc">Tap a chip to filter the books grid.</p>
+        </div>
+      </div>
+      <div class="categories" id="categories"></div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">About Sale Books Shop</h2>
+          <p class="section-desc">A clean, responsive home page built with vanilla HTML/CSS/JS.</p>
+        </div>
+      </div>
+      <div class="small-card">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+          <div style="min-width:220px;flex:1">
+            <h3>What you can do</h3>
+            <div class="sub">• Search books by keyword<br/>• Filter by category<br/>• Add items to cart (demo)</div>
+          </div>
+          <div style="min-width:220px;flex:1">
+            <h3>What’s included</h3>
+            <div class="sub">• Clean UI layout<br/>• Mobile-first styling<br/>• Small interactions (no backend)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section" aria-label="Add product dashboard">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Add Product Dashboard</h2>
+          <p class="section-desc">Add a new book to the Featured Deals grid (demo, stored in localStorage).</p>
+        </div>
+      </div>
+
+      <div class="small-card">
+        <form id="productForm" class="form-row" style="align-items:flex-start">
+          <input name="title" class="email" style="width:min(320px, 90vw)" type="text" placeholder="Title" required aria-label="Title" />
+          <input name="author" class="email" style="width:min(320px, 90vw)" type="text" placeholder="Author" required aria-label="Author" />
+          <input name="category" class="email" style="width:min(320px, 90vw)" type="text" placeholder="Category" required aria-label="Category" />
+          <input name="imageUrl" class="email" style="width:min(320px, 90vw)" type="url" placeholder="Cover image URL (optional)" aria-label="Cover image URL" />
+          <input name="price" class="email" style="width:min(260px, 90vw)" type="number" step="0.01" min="0" placeholder="Price" required aria-label="Price" />
+          <input name="oldPrice" class="email" style="width:min(260px, 90vw)" type="number" step="0.01" min="0" placeholder="Old Price" required aria-label="Old Price" />
+
+          <button class="btn" type="submit">Add Book</button>
+        </form>
+
+        <div style="margin-top:14px" class="sub">
+          Tip: Your “sale %” is calculated automatically from <b>Old Price</b> → <b>Price</b>. Add a cover image URL to show a book photo.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Newsletter">
+
+      <div class="newsletter">
+        <div>
+          <h3>Get new sale drops</h3>
+          <p>One email when we update featured deals. No spam—just books.</p>
+        </div>
+        <form id="newsletterForm" class="form-row" autocomplete="off">
+          <input class="email" type="email" required placeholder="Email address" aria-label="Email address" />
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>© <span id="year"></span> Sale Books Shop. Demo storefront UI.</div>
+        <div style="font-weight:800">Built with clean design + vanilla JS</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/session.js"></script>
+</body>
+</html>
+
+
